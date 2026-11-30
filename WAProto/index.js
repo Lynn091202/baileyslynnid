@@ -58057,6 +58057,14 @@ $root.proto = (function() {
          */
         Message.prototype.botForwardedMessage = null;
 
+        /**
+         * Message audioStickerMessage.
+         * @member {proto.Message.IFutureProofMessage|null|undefined} audioStickerMessage
+         * @memberof proto.Message
+         * @instance
+         */
+        Message.prototype.audioStickerMessage = null;
+
         // OneOf field names bound to virtual getters and setters
         var $oneOfFields;
 
@@ -58588,6 +58596,12 @@ $root.proto = (function() {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        Object.defineProperty(Message.prototype, "_audioStickerMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["audioStickerMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new Message instance using the specified properties.
          * @function create
@@ -58788,6 +58802,8 @@ $root.proto = (function() {
                 $root.proto.Message.FutureProofMessage.encode(message.groupStatusMessageV2, writer.uint32(/* id 103, wireType 2 =*/826).fork()).ldelim();
             if (message.botForwardedMessage != null && Object.hasOwnProperty.call(message, "botForwardedMessage"))
                 $root.proto.Message.FutureProofMessage.encode(message.botForwardedMessage, writer.uint32(/* id 104, wireType 2 =*/834).fork()).ldelim();
+            if (message.audioStickerMessage != null && Object.hasOwnProperty.call(message, "audioStickerMessage"))
+                $root.proto.Message.FutureProofMessage.encode(message.audioStickerMessage, writer.uint32(/* id 134, wireType 2 =*/1074).fork()).ldelim();
             return writer;
         };
 
@@ -59172,6 +59188,10 @@ $root.proto = (function() {
                     }
                 case 104: {
                         message.botForwardedMessage = $root.proto.Message.FutureProofMessage.decode(reader, reader.uint32());
+                        break;
+                    }
+                case 134: {
+                        message.audioStickerMessage = $root.proto.Message.FutureProofMessage.decode(reader, reader.uint32());
                         break;
                     }
                 default:
@@ -59911,6 +59931,14 @@ $root.proto = (function() {
                         return "botForwardedMessage." + error;
                 }
             }
+            if (message.audioStickerMessage != null && message.hasOwnProperty("audioStickerMessage")) {
+                properties._audioStickerMessage = 1;
+                {
+                    var error = $root.proto.Message.FutureProofMessage.verify(message.audioStickerMessage);
+                    if (error)
+                        return "audioStickerMessage." + error;
+                }
+            }
             return null;
         };
 
@@ -60362,6 +60390,11 @@ $root.proto = (function() {
                 if (typeof object.botForwardedMessage !== "object")
                     throw TypeError(".proto.Message.botForwardedMessage: object expected");
                 message.botForwardedMessage = $root.proto.Message.FutureProofMessage.fromObject(object.botForwardedMessage);
+            }
+            if (object.audioStickerMessage != null) {
+                if (typeof object.audioStickerMessage !== "object")
+                    throw TypeError(".proto.Message.audioStickerMessage: object expected");
+                message.audioStickerMessage = $root.proto.Message.FutureProofMessage.fromObject(object.audioStickerMessage);
             }
             return message;
         };
@@ -60818,6 +60851,11 @@ $root.proto = (function() {
                 object.botForwardedMessage = $root.proto.Message.FutureProofMessage.toObject(message.botForwardedMessage, options);
                 if (options.oneofs)
                     object._botForwardedMessage = "botForwardedMessage";
+            }
+            if (message.audioStickerMessage != null && message.hasOwnProperty("audioStickerMessage")) {
+                object.audioStickerMessage = $root.proto.Message.FutureProofMessage.toObject(message.audioStickerMessage, options);
+                if (options.oneofs)
+                    object._audioStickerMessage = "audioStickerMessage";
             }
             return object;
         };
@@ -106497,6 +106535,14 @@ $root.proto = (function() {
              */
             StickerMessage.prototype.accessibilityLabel = null;
 
+            /**
+             * StickerMessage audioMessage.
+             * @member {proto.Message.IAudioMessage|null|undefined} audioMessage
+             * @memberof proto.Message.StickerMessage
+             * @instance
+             */
+            StickerMessage.prototype.audioMessage = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -106620,6 +106666,12 @@ $root.proto = (function() {
                 set: $util.oneOfSetter($oneOfFields)
             });
 
+            // Virtual OneOf for proto3 optional field
+            Object.defineProperty(StickerMessage.prototype, "_audioMessage", {
+                get: $util.oneOfGetter($oneOfFields = ["audioMessage"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
             /**
              * Creates a new StickerMessage instance using the specified properties.
              * @function create
@@ -106684,6 +106736,8 @@ $root.proto = (function() {
                     writer.uint32(/* id 21, wireType 0 =*/168).bool(message.isLottie);
                 if (message.accessibilityLabel != null && Object.hasOwnProperty.call(message, "accessibilityLabel"))
                     writer.uint32(/* id 22, wireType 2 =*/178).string(message.accessibilityLabel);
+                if (message.audioMessage != null && Object.hasOwnProperty.call(message, "audioMessage"))
+                    $root.proto.Message.AudioMessage.encode(message.audioMessage, writer.uint32(/* id 26, wireType 2 =*/210).fork()).ldelim();
                 return writer;
             };
 
@@ -106796,6 +106850,10 @@ $root.proto = (function() {
                         }
                     case 22: {
                             message.accessibilityLabel = reader.string();
+                            break;
+                        }
+                    case 26: {
+                            message.audioMessage = $root.proto.Message.AudioMessage.decode(reader, reader.uint32());
                             break;
                         }
                     default:
@@ -106937,6 +106995,14 @@ $root.proto = (function() {
                     if (!$util.isString(message.accessibilityLabel))
                         return "accessibilityLabel: string expected";
                 }
+                if (message.audioMessage != null && message.hasOwnProperty("audioMessage")) {
+                    properties._audioMessage = 1;
+                    {
+                        var error = $root.proto.Message.AudioMessage.verify(message.audioMessage);
+                        if (error)
+                            return "audioMessage." + error;
+                    }
+                }
                 return null;
             };
 
@@ -107031,6 +107097,11 @@ $root.proto = (function() {
                     message.isLottie = Boolean(object.isLottie);
                 if (object.accessibilityLabel != null)
                     message.accessibilityLabel = String(object.accessibilityLabel);
+                if (object.audioMessage != null) {
+                    if (typeof object.audioMessage !== "object")
+                        throw TypeError(".proto.Message.StickerMessage.audioMessage: object expected");
+                    message.audioMessage = $root.proto.Message.AudioMessage.fromObject(object.audioMessage);
+                }
                 return message;
             };
 
@@ -107155,6 +107226,11 @@ $root.proto = (function() {
                     object.accessibilityLabel = message.accessibilityLabel;
                     if (options.oneofs)
                         object._accessibilityLabel = "accessibilityLabel";
+                }
+                if (message.audioMessage != null && message.hasOwnProperty("audioMessage")) {
+                    object.audioMessage = $root.proto.Message.AudioMessage.toObject(message.audioMessage, options);
+                    if (options.oneofs)
+                        object._audioMessage = "audioMessage";
                 }
                 return object;
             };
